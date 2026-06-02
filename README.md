@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Assignment 4 – Application 2: App2_FormValidation
 
 ## How to Run
@@ -12,3 +13,6 @@
 
 ## Requirements
 - .NET 8 SDK (https://dotnet.microsoft.com/download/dotnet/8.0)
+=======
+# App2_FormValidation
+>>>>>>> eea61802206773018e8970e51321b4bfdb3bec7d
