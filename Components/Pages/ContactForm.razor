@@ -1,0 +1,61 @@
+@page "/contact-form"
+@using System.ComponentModel.DataAnnotations
+
+<PageTitle>Form Validation</PageTitle>
+<h2>Application 2 – Blazor Form Validation</h2>
+
+<div style="max-width:500px">
+<EditForm Model="@model" OnValidSubmit="HandleValidSubmit">
+    <DataAnnotationsValidator />
+
+    <div class="mb-3">
+        <label>First Name</label>
+        <InputText class="form-control" @bind-Value="model.FirstName" />
+        <ValidationMessage For="@(() => model.FirstName)" />
+    </div>
+
+    <div class="mb-3">
+        <label>Last Name</label>
+        <InputText class="form-control" @bind-Value="model.LastName" />
+        <ValidationMessage For="@(() => model.LastName)" />
+    </div>
+
+    <div class="mb-3">
+        <label>Email</label>
+        <InputText class="form-control" @bind-Value="model.Email" />
+        <ValidationMessage For="@(() => model.Email)" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Submit</button>
+</EditForm>
+
+@if (submitted)
+{
+    <div class="alert alert-success mt-3">
+        ✅ Form submitted successfully! Welcome, @model.FirstName @model.LastName!
+    </div>
+}
+</div>
+
+@code {
+    private ContactModel model = new();
+    private bool submitted = false;
+
+    private void HandleValidSubmit()
+    {
+        submitted = true;
+    }
+
+    public class ContactModel
+    {
+        [Required(ErrorMessage = "First Name is required.")]
+        public string FirstName { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Last Name is required.")]
+        public string LastName { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Email is required.")]
+        [EmailAddress(ErrorMessage = "Please enter a valid email address.")]
+        public string Email { get; set; } = string.Empty;
+    }
+}
